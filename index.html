@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HK Motion Labs - Elite Web Animation Studio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;800;900&family=Rajdhani:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            overflow-x: hidden;
+            background: #000;
+            color: white;
+            min-height: 100vh;
+        }
+
+        .master-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Ultra-professional animated background */
+        .dynamic-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%),
+                linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #1e3c72 100%);
+            animation: backgroundFlow 25s ease-in-out infinite;
+        }
+
+        @keyframes backgroundFlow {
+            0%, 100% { 
+                background-position: 0% 0%, 100% 100%, 50% 50%;
+                filter: hue-rotate(0deg);
+            }
+            33% { 
+                background-position: 100% 0%, 0% 100%, 80% 20%;
+                filter: hue-rotate(120deg);
+            }
+            66% { 
+                background-position: 0% 100%, 100% 0%, 20% 80%;
+                filter: hue-rotate(240deg);
+            }
+        }
+
+        /* Professional grid overlay */
+        .tech-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.15;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Advanced particle system */
+        .particle-field {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .tech-particle {
+            position: absolute;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00);
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: particleDrift 15s infinite linear;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        .tech-particle::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(4px);
+        }
+
+        @keyframes particleDrift {
+            0% { 
+                transform: translateY(100vh) translateX(0) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+            5% { 
+                opacity: 0.8;
+                transform: translateY(95vh) translateX(20px) rotate(18deg) scale(1);
+            }
+            95% { 
+                opacity: 0.8;
+                transform: translateY(5vh) translateX(-20px) rotate(342deg) scale(1);
+            }
+            100% { 
+                transform: translateY(-5vh) translateX(0) rotate(360deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Elite brand presentation */
+        .brand-showcase {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 15;
+        }
+
+        .elite-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 5.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ff00);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: eliteGradient 3s ease-in-out infinite, titleEntrance 2.5s ease-out;
+            text-shadow: 0 0 50px rgba(0, 255, 255, 0.7);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .professional-subtitle {
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: #e0e0e0;
+            margin-bottom: 1rem;
+            animation: slideInLeft 3s ease-out 0.8s both;
+            letter-spacing: 2px;
+        }
+
+        .expertise-line {
+            font-size: 1.4rem;
+            color: #00ffff;
+            font-weight: 600;
+            animation: slideInRight 3.5s ease-out 1.2s both;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .location-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2));
+            border: 2px solid #00ffff;
+            padding: 8px 20px;
+            border-radius: 25px;
+            margin-top: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            animation: badgePulse 4s infinite, fadeInUp 4s ease-out 1.6s both;
+        }
+
+        @keyframes eliteGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes titleEntrance {
+            0% { 
+                opacity: 0; 
+                transform: translate(-50%, -50%) scale(0.3) rotateX(90deg);
+            }
+            100% { 
+                opacity: 1; 
+                transform: translate(-50%, -50%) scale(1) rotateX(0deg);
+            }
+        }
+
+        @keyframes slideInLeft {
+            0% { 
+                opacity: 0; 
+                transform: translateX(-100px);
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            0% { 
+                opacity: 0; 
+                transform: translateX(100px);
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            0% { 
+                opacity: 0; 
+                transform: translateY(50px);
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(0, 255, 255, 0.6);
+                transform: scale(1.05);
+            }
+        }
+
+        /* Elite Hong Kong skyline */
+        .premium-skyline {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 45%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            animation: skylineEmerge 4s ease-out 2s both;
+        }
+
+        @keyframes skylineEmerge {
+            0% { 
+                transform: translateY(100%) scale(0.8); 
+                opacity: 0;
+                filter: blur(10px);
+            }
+            100% { 
+                transform: translateY(0) scale(1); 
+                opacity: 1;
+                filter: blur(0px);
+            }
+        }
+
+        .elite-tower {
+            background: linear-gradient(to top, 
+                #1a1a2e 0%, 
+                #2c3e50 30%, 
+                #34495e 60%, 
+                #4a6741 100%);
+            margin: 0 1px;
+            position: relative;
+            border-radius: 3px 3px 0 0;
+            box-shadow: 
+                0 0 30px rgba(0, 0, 0, 0.9),
+                inset 0 0 30px rgba(255, 255, 255, 0.1);
+            animation: towerGlow 8s infinite alternate;
+            overflow: hidden;
+        }
+
+        .elite-tower::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, 
+                transparent 30%, 
+                rgba(0, 255, 255, 0.1) 50%, 
+                transparent 70%);
+            animation: towerScan 6s infinite;
+        }
+
+        @keyframes towerGlow {
+            0% { 
+                box-shadow: 
+                    0 0 30px rgba(0, 0, 0, 0.9),
+                    inset 0 0 30px rgba(255, 255, 255, 0.1);
+            }
+            100% { 
+                box-shadow: 
+                    0 0 60px rgba(0, 255, 255, 0.5),
+                    inset 0 0 50px rgba(255, 255, 255, 0.2);
+            }
+        }
+
+        @keyframes towerScan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Elite tower dimensions */
+        .elite-tower:nth-child(1) { width: 50px; height: 200px; animation-delay: 0.3s; }
+        .elite-tower:nth-child(2) { width: 70px; height: 320px; animation-delay: 0.6s; }
+        .elite-tower:nth-child(3) { width: 45px; height: 180px; animation-delay: 0.9s; }
+        .elite-tower:nth-child(4) { width: 85px; height: 380px; animation-delay: 1.2s; }
+        .elite-tower:nth-child(5) { width: 60px; height: 280px; animation-delay: 1.5s; }
+        .elite-tower:nth-child(6) { width: 55px; height: 240px; animation-delay: 1.8s; }
+        .elite-tower:nth-child(7) { width: 75px; height: 350px; animation-delay: 2.1s; }
+        .elite-tower:nth-child(8) { width: 50px; height: 200px; animation-delay: 2.4s; }
+        .elite-tower:nth-child(9) { width: 65px; height: 300px; animation-delay: 2.7s; }
+
+        /* Premium window system */
+        .premium-window {
+            position: absolute;
+            background: linear-gradient(45deg, #ffff00, #00ffff);
+            border-radius: 2px;
+            animation: windowPulse 6s infinite;
+            box-shadow: 0 0 15px rgba(255, 255, 0, 0.8);
+        }
+
+        @keyframes windowPulse {
+            0%, 70% { opacity: 1; transform: scale(1); }
+            35% { opacity: 0.4; transform: scale(0.8); }
+        }
+
+        /* Window layouts for different towers */
+        .elite-tower:nth-child(2) .premium-window:nth-child(2) { width: 10px; height: 12px; top: 40px; left: 18px; }
+        .elite-tower:nth-child(2) .premium-window:nth-child(3) { width: 10px; height: 12px; top: 40px; left: 42px; }
+        .elite-tower:nth-child(2) .premium-window:nth-child(4) { width: 10px; height: 12px; top: 80px; left: 18px; }
+        .elite-tower:nth-child(2) .premium-window:nth-child(5) { width: 10px; height: 12px; top: 80px; left: 42px; }
+
+        .elite-tower:nth-child(4) .premium-window:nth-child(2) { width: 12px; height: 14px; top: 50px; left: 22px; }
+        .elite-tower:nth-child(4) .premium-window:nth-child(3) { width: 12px; height: 14px; top: 50px; left: 50px; }
+        .elite-tower:nth-child(4) .premium-window:nth-child(4) { width: 12px; height: 14px; top: 100px; left: 22px; }
+        .elite-tower:nth-child(4) .premium-window:nth-child(5) { width: 12px; height: 14px; top: 100px; left: 50px; }
+
+        .elite-tower:nth-child(7) .premium-window:nth-child(2) { width: 11px; height: 13px; top: 45px; left: 20px; }
+        .elite-tower:nth-child(7) .premium-window:nth-child(3) { width: 11px; height: 13px; top: 45px; left: 45px; }
+        .elite-tower:nth-child(7) .premium-window:nth-child(4) { width: 11px; height: 13px; top: 90px; left: 20px; }
+        .elite-tower:nth-child(7) .premium-window:nth-child(5) { width: 11px; height: 13px; top: 90px; left: 45px; }
+
+        /* Elite action center */
+        .action-center {
+            position: absolute;
+            bottom: 12%;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 20;
+        }
+
+        .elite-action-btn {
+            background: linear-gradient(45deg, #00ffff, #0099ff);
+            color: white;
+            padding: 20px 45px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            animation: actionPulse 4s infinite;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 15px 40px rgba(0, 255, 255, 0.4);
+            margin: 0 15px;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .elite-action-btn:hover {
+            transform: translateY(-8px) scale(1.08);
+            box-shadow: 0 25px 50px rgba(0, 255, 255, 0.7);
+            background: linear-gradient(45deg, #ff00ff, #ff0099);
+        }
+
+        .secondary-action {
+            background: transparent;
+            border: 3px solid #00ffff;
+            color: #00ffff;
+        }
+
+        .secondary-action:hover {
+            background: #00ffff;
+            color: #000;
+        }
+
+        @keyframes actionPulse {
+            0% { box-shadow: 0 15px 40px rgba(0, 255, 255, 0.4); }
+            50% { box-shadow: 0 20px 50px rgba(0, 255, 255, 0.8); }
+            100% { box-shadow: 0 15px 40px rgba(0, 255, 255, 0.4); }
+        }
+
+        /* Elite navigation */
+        .elite-nav {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            padding: 25px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 25;
+            animation: navSlideIn 3s ease-out;
+            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes navSlideIn {
+            0% { transform: translateY(-100%); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .elite-logo {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #00ffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-item {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.4s ease;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-item:hover {
+            color: #00ffff;
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+        }
+
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            transition: width 0.4s ease;
+        }
+
+        .nav-item:hover::after {
+            width: 100%;
+        }
+
+        /* Responsive elite design */
+        @media (max-width: 768px) {
+            .elite-title { font-size: 3.2rem; }
+            .professional-subtitle { font-size: 1.6rem; }
+            .expertise-line { font-size: 1.1rem; }
+            .elite-nav { padding: 20px 25px; }
+            .nav-menu { gap: 20px; }
+            .elite-action-btn { 
+                padding: 18px 30px; 
+                font-size: 1.2rem;
+                margin: 8px;
+            }
+            .elite-tower { margin: 0 0.5px; }
+            .elite-tower:nth-child(1) { width: 35px; height: 140px; }
+            .elite-tower:nth-child(2) { width: 50px; height: 220px; }
+            .elite-tower:nth-child(3) { width: 30px; height: 120px; }
+            .elite-tower:nth-child(4) { width: 60px; height: 260px; }
+            .elite-tower:nth-child(5) { width: 40px; height: 180px; }
+            .elite-tower:nth-child(6) { width: 35px; height: 160px; }
+            .elite-tower:nth-child(7) { width: 50px; height: 240px; }
+            .elite-tower:nth-child(8) { width: 35px; height: 140px; }
+            .elite-tower:nth-child(9) { width: 45px; height: 200px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="master-container">
+        <!-- Elite background system -->
+        <div class="dynamic-background"></div>
+        <div class="tech-grid"></div>
+        
+        <!-- Advanced particle field -->
+        <div class="particle-field" id="particleField"></div>
+
+        <!-- Elite navigation -->
+        <nav class="elite-nav">
+            <div class="elite-logo">HARISH Web</div>
+            <div class="nav-menu">
+                <a href="home.html " class="nav-item">Home</a>
+                
+            </div>
+        </nav>
+
+        <!-- Elite brand showcase -->
+        <div class="brand-showcase">
+            <h1 class="elite-title">HARISH-WebSITE </h1>
+            
+        </div>
+
+        <!-- Premium Hong Kong skyline -->
+        <div class="premium-skyline">
+            <div class="elite-tower"></div>
+            <div class="elite-tower">
+                <div class="premium-window"></div>
+                <div class="premium-window"></div>
+                <div class="premium-window"></div>
+                <div class="premium-window"></div>
+            </div>
+            <div class="elite-tower"></div>
+            <div class="elite-tower">
+                <div class="premium-window"></div>
+                <div class="premium-window"></div>
+                <div class="premium-window"></div>
+                <div class="premium-window"></div>
+            </div>
+            <div class="elite-tower"></div>
+            <div class="elite-tower"></div>
+            <div class="elite-tower">
+                <div class="premium-window"></div>
+                <div class="premium-window"></div>
+                <div class="premium-window"></div>
+                <div class="premium-window"></div>
+            </div>
+            <div class="elite-tower"></div>
+            <div class="elite-tower"></div>
+        </div>
+
+        <!-- Elite action center -->
+        <div class="action-center">
+            
+           <a href="music.html"><button class="elite-action-btn">Tamil Songs</button></a>
+            
+        </div>
+    </div>
+
+    <script>
+        // Elite particle system
+        function generateParticles() {
+            const particleField = document.getElementById('particleField');
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'tech-particle';
+                
+                const size = Math.random() * 8 + 3;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                
+                particleField.appendChild(particle);
+            }
+        }
+
+        // Elite interaction effects
+        function launchExperience() {
+            const container = document.querySelector('.master-container');
+            
+            // Create elite explosion effect
+            for (let i = 0; i < 40; i++) {
+                const explosion = document.createElement('div');
+                explosion.style.position = 'absolute';
+                explosion.style.width = '8px';
+                explosion.style.height = '8px';
+                explosion.style.background = 'linear-gradient(45deg, #00ffff, #ff00ff, #ffff00)';
+                explosion.style.borderRadius = '50%';
+                explosion.style.left = Math.random() * 100 + '%';
+                explosion.style.top = Math.random() * 100 + '%';
+                explosion.style.animation = 'eliteExplosion 3s ease-out forwards';
+                explosion.style.pointerEvents = 'none';
+                explosion.style.boxShadow = '0 0 20px rgba(0, 255, 255, 1)';
+                
+                container.appendChild(explosion);
+                
+                setTimeout(() => explosion.remove(), 3000);
+            }
+            
+            // Add elite explosion animation
+            if (!document.getElementById('explosionStyle')) {
+                const style = document.createElement('style');
+                style.id = 'explosionStyle';
+                style.textContent = `
+                    @keyframes eliteExplosion {
+                        0% { opacity: 1; transform: scale(0) rotate(0deg); }
+                        50% { opacity: 1; transform: scale(2) rotate(180deg); }
+                        100% { opacity: 0; transform: scale(0) rotate(360deg); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        function exploreStudio() {
+            // Elite studio exploration effect
+            const towers = document.querySelectorAll('.elite-tower');
+            towers.forEach((tower, index) => {
+                setTimeout(() => {
+                    tower.style.transform = 'scale(1.15) rotateY(10deg)';
+                    tower.style.boxShadow = '0 0 80px rgba(255, 0, 255, 0.8)';
+                    
+                    setTimeout(() => {
+                        tower.style.transform = 'scale(1) rotateY(0deg)';
+                        tower.style.boxShadow = '0 0 30px rgba(0, 0, 0, 0.9)';
+                    }, 500);
+                }, index * 150);
+            });
+        }
+
+        // Elite tower effects
+        function randomTowerEffect() {
+            const towers = document.querySelectorAll('.elite-tower');
+            const randomTower = towers[Math.floor(Math.random() * towers.length)];
+            
+            randomTower.style.boxShadow = '0 0 100px rgba(0, 255, 255, 1)';
+            randomTower.style.transform = 'scale(1.05) rotateZ(2deg)';
+            
+            setTimeout(() => {
+                randomTower.style.boxShadow = '0 0 30px rgba(0, 0, 0, 0.9)';
+                randomTower.style.transform = 'scale(1) rotateZ(0deg)';
+            }, 1500);
+        }
+
+        // Initialize elite systems
+        document.addEventListener('DOMContentLoaded', function() {
+            generateParticles();
+            
+            // Random tower effects every 5 seconds
+            setInterval(randomTowerEffect, 5000);
+            
+            // Elite navigation effects
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            // Elite logo effect
+            const logo = document.querySelector('.elite-logo');
+            logo.addEventListener('mouseenter', function() {
+                this.style.textShadow = '0 0 20px rgba(0, 255, 255, 1)';
+                this.style.transform = 'scale(1.1)';
+            });
+            
+            logo.addEventListener('mouseleave', function() {
+                this.style.textShadow = 'none';
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'970285bc46628575',t:'MTc1NTM2Mzk4OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
